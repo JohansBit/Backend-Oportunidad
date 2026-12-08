@@ -43,9 +43,9 @@ public class OportunidadController {
         try {
             return ResponseEntity.ok(oportunidadService.actualizar(id, oportunidad, solicitanteId));
         } catch (SecurityException e) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("mensaje", e.getMessage()));
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorBody(e));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("mensaje", e.getMessage()));
+            return ResponseEntity.badRequest().body(errorBody(e));
         }
     }
 
@@ -55,9 +55,14 @@ public class OportunidadController {
             oportunidadService.eliminar(id, solicitanteId);
             return ResponseEntity.noContent().build();
         } catch (SecurityException e) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("mensaje", e.getMessage()));
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorBody(e));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("mensaje", e.getMessage()));
+            return ResponseEntity.badRequest().body(errorBody(e));
         }
+    }
+
+    private Map<String, String> errorBody(Exception exception) {
+        String mensaje = exception.getMessage();
+        return Map.of("mensaje", mensaje != null ? mensaje : "Error al procesar la solicitud");
     }
 }

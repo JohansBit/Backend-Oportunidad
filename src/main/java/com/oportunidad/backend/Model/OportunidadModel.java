@@ -20,6 +20,9 @@ public class OportunidadModel {
     @Column(nullable =false)
     private String tipo;
 
+    @Column(length = 1000)
+    private String descripcion;
+
     @Column(nullable = false)
     private String fuente;
 
@@ -35,6 +38,13 @@ public class OportunidadModel {
 
     @Column(length = 1000)
     private String observaciones;
+
+    private String organizacion;
+    private String contacto;
+    private String resultadoActivacion;
+    private String proximasAcciones;
+    private String condiciones;
+    private String evidencias;
 
     private Long creadoPorId;
     private Long responsableId;
